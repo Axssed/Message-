@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>A Message For You — YZY style</title>
+  <title>A Message For You</title>
 
   <!-- Close-match webfont (Inter). Replace this with the exact font URL/@font-face if you provide it. -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
 
   <style>
     :root{
-      --bg: #0b0b0b;         /* dark YZY-like background */
-      --fg: #f5f5f5;         /* light text */
+      --bg: #0b0b0b;
+      --fg: #f5f5f5;
       --accent: #fff;
       --fade: 1s;
     }
@@ -37,14 +37,14 @@
       text-align:center;
     }
 
-    /* YZY-like headline */
+    /* Headline (rotating phrases) */
     .text-container{
       text-transform:uppercase;
-      letter-spacing: -0.02em; /* tight tracking typical of YZY */
+      letter-spacing: -0.02em;
       line-height: 0.9;
       font-weight: 800;
       color: var(--accent);
-      font-size: clamp(48px, 13vw, 160px); /* very large, responsive */
+      font-size: clamp(48px, 13vw, 160px);
       transition: opacity var(--fade) ease-in-out, transform var(--fade) ease-in-out;
       will-change: opacity, transform;
       opacity: 1;
@@ -53,14 +53,14 @@
       white-space: nowrap;
     }
 
-    .sub {
-      display:block;
-      font-weight: 300;
-      font-size: clamp(14px, 2.6vw, 18px);
-      letter-spacing: 0.12em;
-      margin-top: 1.25rem;
-      opacity: 0.85;
-      text-transform: uppercase;
+    /* Make the rotating element appear as the main headline */
+    .rotating {
+      display: block;
+      font-weight: 800;
+      font-size: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+      margin: 0;
     }
 
     .fade-out{
@@ -83,14 +83,13 @@
 <body>
   <div class="wrap">
     <div id="message" class="text-container" role="status" aria-live="polite">
-      YZY
-      <span class="sub" id="subtext">I LOVE YOU</span>
+      <span id="subtext" class="rotating">I LOVE YOU</span>
     </div>
   </div>
 
   <script>
     (function(){
-      // Main headline stays "YZY" to mimic site branding; the subtext cycles.
+      // Rotating central phrases
       const subEl = document.getElementById('subtext');
       const phrases = ["I LOVE YOU", "I MISSED YOU", "WELCOME BACK"];
       let idx = 0;
@@ -125,9 +124,6 @@
 
       // Start cycling
       schedule();
-
-      // If you want the exact YZY font, replace the Google Fonts link above
-      // or provide the font name / URL and I will update the file to load it.
     })();
   </script>
 </body>
